@@ -19,11 +19,9 @@ Developed as a mobile development practical assessment for Evan Code.
 
 ## Screenshots
 
-| Order Lisy | Order Details | Offline Mode|
-|---|---|---|
-| ![Order] (screenshots/img.png) | !
-[Details] (screenshots/img_2.png) | !
-[Offline Mode] (screenshots/img_1.png) |
+| Orders List | Order Details | Offline Mode |
+|:---:|:---:|:---:|
+| <img src="screenshots/img.png" width="250"/> | <img src="screenshots/img_2.png" width="250"/> | <img src="screenshots/img_1.png" width="250"/> |
 
 ## Tech Stack
 
@@ -43,6 +41,7 @@ Developed as a mobile development practical assessment for Evan Code.
 The project follows a feature-based Clean Architecture approach, separating data, domain, and presentation layers to improve maintainability and separation of concerns.
 
 ### Project Structure
+
 ```
 lib/
 ├── core/
@@ -97,6 +96,7 @@ lib/
 │
 └── main.dart
 ```
+
 ### Layer Responsibilities
 
 | Layer | Responsibility |
@@ -107,7 +107,7 @@ lib/
 | Presentation | Screens, reusable widgets, user interactions, and Cubit state management. |
 
 ### Application Data Flow
-```
+
 flowchart TD
     UI[Screens and Widgets]
     C[Order Cubit]
@@ -125,7 +125,7 @@ flowchart TD
     RI --> LD
     RD --> API
     LD --> SP
-```
+
 ### Design Decisions
 
 - Feature-based organization: Keeps related functionality within a dedicated feature module.
@@ -136,9 +136,33 @@ flowchart TD
 - Remote-first caching: Prioritizes fresh data while providing a local fallback when remote fetching fails.
 `
 
+## Offline Caching Strategy
+
+The application implements a remote-first strategy with a local cache fallback using SharedPreferences.
+
+- Orders are initially fetched from the remote JSON source using Dio.
+- Successfully fetched orders are serialized and stored locally as JSON, together with an update timestamp.
+- If remote fetching or JSON parsing fails, the repository retrieves the last cached orders.
+- Cached data is displayed with a stale-data warning and the last update timestamp.
+- If no cached data is available, an error state is displayed.
+- When a subsequent remote request succeeds, the cache is updated and the stale-data warning is removed.
+- A cache write failure does not prevent successfully fetched remote data from being displayed.
+
+flowchart TD
+    A[Request Orders] --> B[Fetch Remote Data]
+    B --> C{Request Successful?}
+    C -->|Yes| D[Attempt Cache Update]
+    D --> E[Display Fresh Orders]
+    C -->|No| F[Read Local Cache]
+    F --> G{Cache Available?}
+    G -->|Yes| H[Display Cached Orders]
+    H --> I[Show Stale Data Warning]
+    G -->|No| J[Display Error State]
+
 ## Validation
 
 The following scenarios were manually verified:
+
 - Successful remote data fetching.
 - Navigation between the order list and details screens.
 - Displaying cached orders after disconnecting from the internet.
@@ -148,9 +172,27 @@ The following scenarios were manually verified:
 - Falling back to cached data when the remote JSON response is invalid.
 
 Static analysis was completed successfully:
-
+```
 flutter analyze
 No issues found!
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Android SDK
+- Android emulator or physical device
+
+### Installation
+
+git clone https://github.com/Sonialr7iny/wassel-mock-api.git
+cd wassel-mock-api
+flutter pub get
+flutter run
+An internet connection is required for the initial successful data fetch. Previously cached orders remain accessible when the remote data source is unavailable.
+
 ## Scope
 
 This application focuses on the requested order tracking functionality.
