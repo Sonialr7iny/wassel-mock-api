@@ -106,25 +106,20 @@ lib/
 | Domain | Business entities, order status definitions, and repository contracts. |
 | Presentation | Screens, reusable widgets, user interactions, and Cubit state management. |
 
+
 ### Application Data Flow
 
+```mermaid
 flowchart TD
-    UI[Screens and Widgets]
-    C[Order Cubit]
-    R[Order Repository Contract]
-    RI[Order Repository Implementation]
-    RD[Remote Data Source]
-    LD[Local Data Source]
-    API[GitHub Hosted JSON]
-    SP[SharedPreferences]
+    UI[Screens and Widgets] --> C[Order Cubit]
+    C --> R[Order Repository Contract]
+    R -.-> RI[Order Repository Implementation]
+    RI --> RD[Remote Data Source]
+    RI --> LD[Local Data Source]
+    RD --> API[GitHub Hosted JSON]
+    LD --> SP[SharedPreferences]
+```
 
-    UI --> C
-    C --> R
-    R -. Implemented by .-> RI
-    RI --> RD
-    RI --> LD
-    RD --> API
-    LD --> SP
 
 ### Design Decisions
 
