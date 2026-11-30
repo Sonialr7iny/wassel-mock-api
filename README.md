@@ -19,9 +19,9 @@ Developed as a mobile development practical assessment for Evan Code.
 
 ## Screenshots
 
-| Orders List | Order Details | Offline Mode |
+| Orders List | Order Details | Offline Mode | Error Stete |
 |:---:|:---:|:---:|
-| <img src="screenshots/img.png" width="250"/> | <img src="screenshots/img_2.png" width="250"/> | <img src="screenshots/img_1.png" width="250"/> |
+| <img src="screenshots/img.png" width="250"/> | <img src="screenshots/img_2.png" width="250"/> | <img src="screenshots/img_1.png" width="250"/> | <img src="screenshots/img_3.png" width="250"/>
 
 ## Tech Stack
 

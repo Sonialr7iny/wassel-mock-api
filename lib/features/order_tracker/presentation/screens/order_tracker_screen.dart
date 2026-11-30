@@ -44,7 +44,7 @@ class OrderTrackerScreen extends StatelessWidget {
                       const Icon(
                         Icons.error_outline,
                         size: 48,
-                        color: Colors.grey,
+                        color: Colors.orange,
                       ),
                       const SizedBox(height: 16),
                       Text(state.message, textAlign: TextAlign.center),

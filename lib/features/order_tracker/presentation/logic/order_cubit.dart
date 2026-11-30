@@ -35,7 +35,7 @@ class OrderCubit extends Cubit<OrderState> {
       if (previousState is OrderLoaded) {
         emit(previousState.copyWith(isRefreshing: false, isStale: true));
       } else {
-        emit(const OrderError('Failed to fetch orders'));
+        emit(const OrderError('تعذر تحميل الطلبات، يرجى المحاولة مرة أخرى.'));
       }
     } finally {
       _isFetching = false;
